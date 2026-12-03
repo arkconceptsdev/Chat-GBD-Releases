@@ -1,7 +1,6 @@
 # Chat-GBD
-My frontend for Chat GPT since they removed standard voice.
 
-## Qwen local preview
+Chat-GBD is published independently on GitHub Pages.
 
-[Open Chat-GBD with Qwen](https://arkconceptsdev.github.io/Chat-GBD/qwen/).
-Start the updated Qwen backend on this computer, allow local network access if your browser asks, and sign in with the Qwen backend password. The Pages site serves the interface. Chat, transcription, and synthesis run locally in Qwen.
+- [Qwen mode](https://arkconceptsdev.github.io/Chat-GBD/qwen/) uses the same LAN HTTPS host and port as Life Manager Pro. Open Network settings, enter the server IP and port, save, and sign in with the Qwen backend password. The device uses the same certificate trust as Life Manager Pro.
+- [Original Chat-GBD](https://arkconceptsdev.github.io/Chat-GBD/) retains its existing PWA Hijack Mode.
