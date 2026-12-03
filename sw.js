@@ -1,4 +1,4 @@
-const CACHE_NAME = "chat-gbd-shell-v48";
+const CACHE_NAME = "chat-gbd-shell-v49";
 const scope = new URL(self.registration.scope);
 const SHELL_URL = new URL("index.html", scope).href;
 const INSTALL_FILES = ["/manifest.json", "/icon-192.png", "/icon-512.png", "/favicon.png", "/apple-touch-icon.png"];
@@ -42,9 +42,13 @@ self.addEventListener("fetch", (event) => {
   const relativePath = "/" + url.pathname.slice(scope.pathname.length);
   if (event.request.mode === "navigate" && (url.pathname === scope.pathname || url.href === SHELL_URL)) {
     const cache = caches.open(CACHE_NAME);
-    const refresh = cache.then(refreshShell);
-    event.waitUntil(refresh.catch(() => {}));
-    event.respondWith(cache.then(async (shellCache) => (await shellCache.match(SHELL_URL)) || refresh));
+    event.respondWith(cache.then(async (shellCache) => {
+      try {
+        return await refreshShell(shellCache);
+      } catch {
+        return (await shellCache.match(SHELL_URL)) || Response.error();
+      }
+    }));
   } else if (url.href === new URL("manifest.json", scope).href) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
